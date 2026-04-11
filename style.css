@@ -1,0 +1,293 @@
+/* ================= TEMA PUTIH (#fffcfd) & BIRU (#5D8AA8) ================= */
+:root {
+    --bg-color: #fffcfd; 
+    --text-color: #4a4a4a; 
+    --primary-color: #5D8AA8; 
+    --secondary-color: #7a7a7a; 
+    --glass-bg: rgba(255, 255, 255, 0.7); 
+    --glass-border: rgba(255, 255, 255, 0.8); 
+    --overlay-color: rgba(255, 252, 253, 0.75); 
+    --nav-bg: rgba(255, 255, 255, 0.85); 
+    --nav-icon: #a0a0a0; 
+    --nav-active: #5D8AA8; 
+}
+
+body.dark-mode {
+    --bg-color: #1a1e24; 
+    --text-color: #e2e8f0; 
+    --primary-color: #8ba8bc; 
+    --secondary-color: #a0aec0; 
+    --glass-bg: rgba(26, 30, 36, 0.65); 
+    --glass-border: rgba(93, 138, 168, 0.2); 
+    --overlay-color: rgba(20, 24, 28, 0.88); 
+    --nav-bg: rgba(20, 24, 28, 0.95); 
+    --nav-icon: #64748b; 
+    --nav-active: #8ba8bc; 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color);
+    overflow-x: hidden; transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary-color); }
+.cursive { font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 12vw, 4.5rem); color: var(--primary-color); margin: 5px 0; text-shadow: 1px 1px 3px rgba(93, 138, 168, 0.2); }
+.subtitle-color { letter-spacing: 2px; text-transform: uppercase; font-size: clamp(0.8rem, 3vw, 1rem); color: var(--primary-color); }
+p { line-height: 1.6; font-weight: 300; }
+
+/* LAYOUT VERTIKAL RESPONSIF (Tanpa Manual Height Divs) */
+#main-content { display: none; width: 100vw; }
+.scroll-section { position: relative; width: 100vw; min-height: 100svh; background-size: cover; background-position: center; background-attachment: fixed; }
+.overlay, .overlay-cover {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--overlay-color); z-index: 1; pointer-events: none; transition: background-color 0.5s ease;
+}
+.overlay-cover { position: fixed; } 
+
+.content-wrapper { 
+    position: relative; z-index: 2; min-height: 100svh; 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; 
+    padding: 40px 15px 90px 15px; 
+    text-align: center;
+}
+.scroll-pad { justify-content: flex-start; padding-top: 50px; }
+
+.bismillah-img { width: clamp(160px, 40vw, 250px); transition: filter 0.5s ease; }
+body:not(.dark-mode) .bismillah-img { filter: invert(0.3) sepia(1) hue-rotate(300deg) saturate(0.5); }
+body.dark-mode .bismillah-img { filter: invert(1); }
+
+#cover {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100svh; background-size: cover; background-position: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    z-index: 2000; transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+}
+/* TAMBAHAN: Spasi (padding) di bagian konten sampul awal */
+.cover-content { 
+    position: relative; z-index: 2; padding: 40px 20px; 
+    width: 100%; max-width: 600px; 
+}
+
+.btn-primary {
+    background-color: var(--primary-color); color: white; border: none; padding: 12px 30px; font-size: 0.95rem; border-radius: 30px;
+    cursor: pointer; margin-top: 15px; font-weight: 600; font-family: 'Poppins', sans-serif; box-shadow: 0 5px 15px rgba(93, 138, 168, 0.4); transition: all 0.3s ease;
+}
+.btn-primary:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+.floating-btn {
+    position: fixed; z-index: 1001; background-color: var(--glass-bg); color: var(--primary-color); border: 1px solid var(--primary-color); border-radius: 50%; 
+    width: 40px; height: 40px; font-size: 1rem; display: none; justify-content: center; align-items: center; backdrop-filter: blur(10px); transition: all 0.3s ease; cursor: pointer; top: 20px; right: 20px;
+}
+.floating-btn:hover { background-color: var(--primary-color); color: white; }
+
+.glass-box {
+    background: var(--glass-bg); padding: 25px 15px; border-radius: 15px;
+    border: 1px solid var(--glass-border); width: 100%; max-width: 450px; 
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: background 0.5s ease;
+}
+
+/* ================= TAMBAHAN: KOTAK GLASS MEMPELAI & ANIMASI ================= */
+.mempelai-glass {
+    background: var(--glass-bg); padding: 25px 15px; border-radius: 15px;
+    border: 1px solid var(--glass-border); width: 100%; max-width: 400px; 
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06); margin: 10px auto;
+    
+    /* Posisi awal sebelum animasi masuk */
+    opacity: 0; filter: blur(4px); transform: translateY(50px) scale(0.9);
+    transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+}
+.mempelai-glass.visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+.mempelai-glass.exiting { opacity: 0; filter: blur(4px); transform: translateY(-30px) scale(0.95); }
+
+/* ============================================================================ */
+
+.event-wrapper { display: flex; justify-content: space-between; gap: 10px; width: 100%; max-width: 450px; margin-bottom: 10px; }
+.event-box { flex: 1; padding: 15px 10px; margin: 0; display: flex; flex-direction: column; justify-content: center; }
+
+.inviting-wrapper {
+    background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px; padding: 20px 10px;
+    width: 100%; max-width: 500px; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; backdrop-filter: blur(15px); box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+.inviting-col { flex: 1; text-align: center; }
+.inviting-col h4 { font-family: 'Playfair Display', serif; color: var(--primary-color); font-size: clamp(0.9rem, 3vw, 1.05rem); margin-bottom: 8px; }
+.inviting-col p { font-size: clamp(0.7rem, 2.5vw, 0.8rem); margin-bottom: 4px; color: var(--text-color); font-weight: 400; }
+.inviting-divider { width: 1px; height: 80px; background-color: var(--primary-color); opacity: 0.3; margin: 0 5px; }
+
+.countdown { display: flex; gap: 8px; justify-content: center;}
+.time-box { background: var(--glass-bg); border: 1px solid var(--primary-color); padding: 10px 8px; border-radius: 10px; min-width: 60px; text-align: center; backdrop-filter: blur(10px); }
+.time-box h3 { font-size: clamp(1.2rem, 5vw, 1.8rem); color: var(--primary-color); margin-bottom: 2px;}
+.time-box p { font-size: 0.65rem; color: var(--text-color); letter-spacing: 0.5px;}
+
+form { display: flex; flex-direction: column; width: 100%; gap: 10px; }
+input, select, textarea { width: 100%; padding: 12px; border: 1px solid rgba(93, 138, 168, 0.3); border-radius: 8px; background: rgba(255,255,255,0.4); color: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 0.9rem; transition: all 0.3s ease; outline: none; }
+body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background: rgba(0,0,0,0.3); }
+input:focus, select:focus, textarea:focus { border-color: var(--primary-color); background: rgba(255,255,255,0.8); }
+body.dark-mode input:focus { background: rgba(0,0,0,0.6); }
+
+.wishes-container { width: 100%; max-width: 450px; max-height: 200px; overflow-y: auto; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px; padding: 12px; text-align: left; backdrop-filter: blur(15px); }
+.wishes-container::-webkit-scrollbar { width: 4px; }
+.wishes-container::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 10px; }
+.wish-card { border-bottom: 1px solid rgba(93, 138, 168, 0.2); padding: 10px 5px; }
+.wish-card:last-child { border-bottom: none; }
+.wish-card h4 { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--primary-color); margin-bottom: 4px;}
+.wish-text { font-size: 0.8rem; color: var(--text-color); font-weight: 300; }
+.badge { font-size: 0.65rem; padding: 3px 8px; border-radius: 12px; color: white; }
+.badge-color { background: var(--primary-color); }
+.badge-red { background: #ef4444; }
+
+.gift-card { background: var(--glass-bg); border: 1px solid var(--primary-color); padding: 25px; border-radius: 15px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); backdrop-filter: blur(15px); }
+
+.bottom-nav {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background-color: var(--nav-bg); display: none; 
+    justify-content: space-between; align-items: center;
+    padding: 10px 5px 20px 5px; z-index: 1999; 
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); 
+    border-top: 1px solid var(--glass-border); 
+    border-radius: 20px 20px 0 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--nav-icon); transition: all 0.3s ease; flex: 1; text-align: center; }
+.nav-item i { font-size: 1.1rem; margin-bottom: 3px; transition: transform 0.3s ease;}
+.nav-item span { font-size: 0.6rem; font-weight: 600;} 
+.nav-item:hover, .nav-item.active { color: var(--nav-active); }
+.nav-item.active i { transform: scale(1.2) translateY(-2px); }
+.action-active { color: var(--primary-color) !important; }
+
+.morph-element { opacity: 0; filter: blur(4px); transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease; }
+.morph-element.visible { opacity: 1; filter: blur(0); transform: translateY(0); }
+/* ================= BINGKAI FOTO SAMPUL (KOTAK LENGKUNG BERLAPIS) ================= */
+.cover-photo-container {
+    position: relative;
+    margin: 20px auto 30px auto;
+    width: clamp(200px, 55vw, 280px); /* Ukuran fleksibel menyesuaikan layar */
+    aspect-ratio: 3 / 4; /* Proporsi kotak memanjang ke bawah (Portrait) */
+}
+
+/* Latar Belakang Estetik (Bayangan Biru Bergeser) */
+.cover-photo-bg {
+    position: absolute;
+    top: 15px; /* Geser ke bawah */
+    right: -15px; /* Geser ke kanan */
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-color);
+    opacity: 0.4;
+    border-radius: 30px; /* Bentuk kotak lengkung */
+    z-index: 1;
+}
+
+/* Bingkai Kaca Utama */
+.cover-photo-glass {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px; /* Bentuk kotak lengkung */
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px; /* Lengkungan foto sedikit lebih kecil dari bingkai luar */
+}
+
+/* ================= OPTIMASI TAMPILAN HANDPHONE (RESPONSIVE) ================= */
+@media screen and (max-width: 576px) {
+    /* Merapikan jarak layar pada HP */
+    .content-wrapper { 
+        padding: 40px 15px 100px 15px; 
+    }
+    
+    /* Mengubah susunan acara menjadi atas-bawah di HP agar kotak tidak menyempit */
+    .event-wrapper { 
+        flex-direction: column; 
+        gap: 15px; 
+    }
+    
+    /* Mengubah susunan daftar keluarga menjadi atas-bawah */
+    .inviting-wrapper { 
+        flex-direction: column; 
+        gap: 15px; 
+        text-align: center;
+    }
+    
+    /* Mengubah garis pemisah keluarga menjadi horizontal di HP */
+    .inviting-divider { 
+        width: 60%; 
+        height: 1px; 
+        margin: 5px auto; 
+    }
+
+    /* Menyesuaikan ukuran kotak mempelai di layar HP */
+    .mempelai-glass {
+        padding: 20px 10px;
+    }
+    
+    /* Memperkecil sedikit hitung mundur agar tidak keluar layar */
+    .time-box {
+        min-width: 55px;
+        padding: 8px 5px;
+    }
+    .time-box h3 {
+        font-size: 1.2rem;
+    }
+}
+/* ================= TOAST NOTIFICATION (KACA ESTETIK) ================= */
+#toast-container {
+    position: fixed;
+    top: 30px; /* Jarak dari atas layar */
+    left: 50%;
+    transform: translateX(-50%); /* Menengahkan posisi */
+    z-index: 9999; /* Pastikan selalu paling atas */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* Agar tidak memblokir klik pada elemen di belakangnya */
+}
+
+.toast-kaca {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    color: var(--primary-color);
+    padding: 12px 25px;
+    border-radius: 50px; /* Bentuk kapsul */
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Konfigurasi Animasi: Muncul 0.4s, diam 2.2s, Menghilang 0.4s (Total 3s) */
+    animation: slideDownFadeIn 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards, 
+               fadeOutUp 0.4s cubic-bezier(0.77, 0, 0.175, 1) 2.6s forwards;
+}
+
+/* Keyframes Animasi Toast */
+@keyframes slideDownFadeIn {
+    0% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeOutUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+}
